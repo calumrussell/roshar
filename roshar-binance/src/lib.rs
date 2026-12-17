@@ -45,7 +45,7 @@ fn ws_config(name: &str, url: &str) -> Config {
         ping_timeout: 10,
         reconnect_timeout: 90,
         use_text_ping: Some(false),
-        read_buffer_size: Some(33554432),
+        read_buffer_size: None,
         write_buffer_size: Some(2097152),
         max_message_size: Some(41943040),
         max_frame_size: Some(20971520),

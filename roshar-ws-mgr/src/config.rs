@@ -7,6 +7,9 @@ pub struct Config {
     pub ping_timeout: u64,
     pub reconnect_timeout: u64,
     pub use_text_ping: Option<bool>,
+    /// tungstenite's read buffer; `None` keeps its default (128 KiB). tungstenite zero-fills the spare part of
+    /// this buffer on every socket read, so a large value costs CPU per message: 32 MB pinned two cores at a
+    /// few hundred Binance trades a second. It is not a limit on message size (`max_message_size` is).
     pub read_buffer_size: Option<usize>,
     pub write_buffer_size: Option<usize>,
     pub max_message_size: Option<usize>,
